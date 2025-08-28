@@ -83,10 +83,59 @@ def draw_button(rect,text,hovered,font):
     text_rect = text_surf.get_rect(center=rect.center)
     screen.blit(text_surf,text_rect)
 
+def game_start_screen():
+    title_font = pygame.font.SysFont(None, 64)
+    text_font  = pygame.font.SysFont(None, 36)
+    btn_font   = pygame.font.SysFont(None, 32) 
+    # 按钮布局
+    btn_w, btn_h = 200, 60
+    gap = 40
+    start_rect = pygame.Rect(0, 0, btn_w, btn_h)
+    quit_rect  = pygame.Rect(0, 0, btn_w, btn_h)
+    # 两个按钮水平排布
+    start_rect.center = (WIDTH // 2 - (btn_w // 2 + gap), HEIGHT // 2 + 100)
+    quit_rect.center  = (WIDTH // 2 + (btn_w // 2 + gap), HEIGHT // 2 + 100)
+
+    while True:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                pygame.quit()
+                sys.exit()
+            if event.type == pygame.KEYDOWN:
+                if event.key in (pygame.K_ESCAPE, pygame.K_q):
+                    pygame.quit()
+                    sys.exit()
+                if event.key in (pygame.K_RETURN, pygame.K_s):
+                    return
+            if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                if start_rect.collidepoint(event.pos):
+                    return
+                if quit_rect.collidepoint(event.pos):
+                    pygame.quit()
+                    sys.exit()
+
+        mouse_pos = pygame.mouse.get_pos()
+        h_start = start_rect.collidepoint(mouse_pos)
+        h_quit  = quit_rect.collidepoint(mouse_pos)
+
+        # 绘制开始界面
+        screen.blit(bg_img, (0, 0))
+
+        title = title_font.render("Snake", True, WHITE)
+        info  = text_font.render("up down right left or WASD To Control", True, WHITE)
+        screen.blit(title, title.get_rect(center=(WIDTH // 2, HEIGHT // 2 - 40)))
+        screen.blit(info,  info.get_rect(center=(WIDTH // 2, HEIGHT // 2 + 10)))
+
+        draw_button(start_rect, "Start (Enter / S)", h_start, btn_font)
+        draw_button(quit_rect,  "Quit (Esc / Q)",   h_quit,   btn_font)
+
+        pygame.display.flip()
+        clock.tick(30)
+
 def game_over_screen(score):
     title_font = pygame.font.SysFont(None, 64)
     text_font  = pygame.font.SysFont(None, 36)
-    btn_font   = pygame.font.SysFont(None, 32)
+    btn_font   = pygame.font.SysFont(None, 32) 
     # 按钮布局
     btn_w, btn_h = 200, 60
     gap = 40
@@ -134,10 +183,10 @@ def game_over_screen(score):
         pygame.display.flip()
         clock.tick(30)
 
+game_start_screen()
 # 主循环
 while True:
     reset_game()
-
     while True:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
