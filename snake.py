@@ -3,6 +3,7 @@ import random
 import sys
 
 # 初始化 Pygame
+pygame.mixer.pre_init(frequency=44100, size=-16, channels=2, buffer=512)
 pygame.init()
 
 # 游戏窗口大小
@@ -40,6 +41,11 @@ happy_head_img = pygame.transform.scale(happy_head_img, (CELL_SIZE, CELL_SIZE))
 normal_head_img = pygame.transform.scale(normal_head_img, (CELL_SIZE, CELL_SIZE))
 food_img = pygame.transform.scale(food_img, (CELL_SIZE, CELL_SIZE))
 bg_img = pygame.transform.scale(bg_img, (WIDTH, HEIGHT))
+
+def load_music():
+    pygame.mixer.music.load("bgm.mp3")
+    pygame.mixer.music.set_volume(0.5)
+    pygame.mixer.music.play(-1)  # 循环播放
 
 # 生成食物
 def random_food():
@@ -184,6 +190,7 @@ def game_over_screen(score):
         clock.tick(30)
 
 game_start_screen()
+load_music()
 # 主循环
 while True:
     reset_game()
